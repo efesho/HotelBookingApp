@@ -1,0 +1,24 @@
+CREATE TABLE IF NOT EXISTS clients (
+  id BIGSERIAL PRIMARY KEY,
+  first_name VARCHAR(255) NOT NULL,
+  last_name VARCHAR(255) NOT NULL,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  phone VARCHAR(32),
+  password_hash VARCHAR(255) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS rooms (
+  id BIGSERIAL PRIMARY KEY,
+  number INTEGER NOT NULL UNIQUE,
+  type VARCHAR(16) NOT NULL,
+  status VARCHAR(16) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS bookings (
+  id BIGSERIAL PRIMARY KEY,
+  client_id BIGINT NOT NULL REFERENCES clients(id) ON DELETE CASCADE,
+  room_id BIGINT NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+  start_date DATE NOT NULL,
+  end_date DATE NOT NULL,
+  status VARCHAR(16) NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_bookings_room ON bookings(room_id);
+CREATE INDEX IF NOT EXISTS idx_bookings_period ON bookings(start_date, end_date);
